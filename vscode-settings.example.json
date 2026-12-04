@@ -1,0 +1,74 @@
+{
+  // Settings editor and appearance.
+  "workbench.settings.editor": "json",
+  "workbench.iconTheme": "material-icon-theme",
+  "workbench.colorCustomizations": {
+    "statusBar.background": "#005f5f",
+    "statusBar.noFolderBackground": "#005f5f",
+    "statusBar.debuggingBackground": "#005f5f",
+    "statusBar.foreground": "#ffffff",
+    "statusBar.debuggingForeground": "#ffffff",
+    "editorWhitespace.foreground": "#708090",
+    "statusBarItem.prominentBackground": "#005f5f",
+    "statusBarItem.prominentForeground": "#ffffff"
+  },
+
+  // Editor behavior and layout.
+  "editor.fontSize": 16,
+  "editor.fontFamily": "Menlo, 'Noto Sans Mono', 'Roboto Mono', 'Noto Sans Mono CJK SC', Monaco, 'Courier New', monospace",
+  "editor.wordWrapColumn": 120,
+  "editor.wordWrap": "on",
+  "editor.minimap.enabled": false,
+  "editor.detectIndentation": false,
+  "editor.suggestSelection": "first",
+  "editor.renderWhitespace": "all",
+  "window.zoomLevel": 2,
+
+  // Vim extension key bindings and behavior.
+  "vim.leader": ",",
+  "vim.easymotion": true,
+  "vim.highlightedyank.enable": true,
+  "vim.statusBarColorControl": true,
+  "vim.hlsearch": true,
+  "vim.normalModeKeyBindingsNonRecursive": [
+    {
+      "before": ["<leader>", "<CR>"],
+      "commands": [":nohl"]
+    }
+  ],
+  "vim.useSystemClipboard": true,
+  "vim.handleKeys": {
+    "<C-d>": true,
+    "<C-x>": false,
+    "<C-]>": false,
+    "<C-[>": false,
+    "<C-a>": false,
+    "<C-c>": false,
+    "<C-v>": false,
+    "<C-f>": false,
+    "<C-g>": false
+  },
+
+  // Integrated terminal appearance.
+  "terminal.integrated.fontSize": 14,
+  "terminal.integrated.fontFamily": "Hack Nerd Font Mono",
+
+  // Markdown preview appearance.
+  "markdown-preview-github-styles.colorTheme": "light",
+  "markdown.preview.fontSize": 14,
+  "markdown.preview.fontFamily": "-apple-system, BlinkMacSystemFont, 'Roboto Mono', 'Noto Sans Mono CJK SC', 'Segoe WPC', 'Segoe UI', 'Ubuntu', 'Droid Sans', sans-serif",
+
+  // Git and Trunk extension behavior.
+  "git.ignoreLegacyWarning": true,
+  "trunk.showPreexistingIssues": true,
+
+  // Chat and AI extension behavior.
+  "chat.viewSessions.orientation": "stacked",
+  "chat.editor.fontSize": 14,
+  "chat.fontSize": 14,
+  "workbench.editor.enablePreview": false,
+  "claudeCode.useTerminal": true,
+  "claudeCode.preferredLocation": "sidebar",
+  "claudeCode.enableNewConversationShortcut": true,
+  "claudeCode.useCtrlEnterToSend": true
+}

@@ -1,0 +1,43 @@
+{
+  "$schema": "https://raw.githubusercontent.com/can1357/oh-my-pi/main/packages/coding-agent/src/config/mcp-schema.json",
+  "mcpServers": {
+    "mcp-atlassian": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": [
+        "--python",
+        "3.13",
+        "--with",
+        "pydantic==2.11.10",
+        "--from",
+        "mcp-atlassian",
+        "mcp-atlassian"
+      ],
+      "env": {
+        "PATH": "${PATH}",
+        "CONFLUENCE_URL": "${CONFLUENCE_URL}",
+        "CONFLUENCE_USERNAME": "${CONFLUENCE_USERNAME}",
+        "CONFLUENCE_API_TOKEN": "${CONFLUENCE_API_TOKEN}",
+        "JIRA_URL": "${JIRA_URL}",
+        "JIRA_USERNAME": "${JIRA_USERNAME}",
+        "JIRA_API_TOKEN": "${JIRA_API_TOKEN}"
+      }
+    },
+    "ms365": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@softeria/ms-365-mcp-server",
+        "--org-mode",
+        "--allowed-scopes",
+        "Calendars.Read Calendars.ReadWrite Channel.ReadBasic.All ChannelMember.Read.All ChannelMessage.Read.All ChannelMessage.ReadWrite ChannelMessage.Send ChannelSettings.Read.All Chat.Read Chat.ReadBasic Chat.ReadWrite Chat.ReadWrite.All ChatMember.Read ChatMessage.Read ChatMessage.Send Contacts.Read Contacts.ReadWrite Group.Read.All Insights-UserMetric.Read.All Mail.Read Mail.ReadWrite Mail.Send OnlineMeetings.Read OnlineMeetingAiInsight.Read.All OnlineMeetingArtifact.Read.All OnlineMeetingRecording.Read.All OnlineMeetingTranscript.Read.All People.Read Schedule.Read.All Tasks.Read Tasks.ReadWrite Sites.Manage.All Sites.Read.All TeamMember.Read.All TeamsActivity.Read TeamworkTag.ReadWrite User.Read User.Read.All profile openid email offline_access"
+      ],
+      "env": {
+        "MS365_MCP_TENANT_ID": "${MS365_MCP_TENANT_ID}",
+        "MS365_MCP_CLIENT_ID": "${MS365_MCP_CLIENT_ID}",
+        "MS365_MCP_CLIENT_SECRET": "${MS365_MCP_CLIENT_SECRET}"
+      }
+    }
+  }
+}

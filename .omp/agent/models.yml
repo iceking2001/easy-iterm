@@ -1,0 +1,116 @@
+providers:
+  rdsec-3rd:
+    baseUrl: https://api.example.invalid/prod/aiendpoint
+    api: typesafe
+    apiKey: RDSEC_TYPESAFE_API_KEY
+    authHeader: true
+    models:
+      - id: jev-1.14
+        input: [text,image]
+  rdsec:
+    baseUrl: https://api.example.invalid/prod/aiendpoint/v1
+    api: openai-completions
+    apiKey: RDSEC_API_KEY
+    authHeader: true
+    models:
+      - id: deepseek-flash-gmi
+        reasoning: true
+        thinking:
+          mode: effort
+          efforts: [high, xhigh, max]
+        input: [text]
+        contextWindow: 1048576
+        maxTokens: 393216
+        compat:
+          supportsDeveloperRole: true
+          supportsReasoningEffort: true
+          maxTokensField: max_tokens
+          reasoningEffortMap:
+            high: high
+            max: max
+          supportsToolChoice: true
+          supportsLongPromptCacheRetention: true
+      - id: deepseek-v4.1-flash
+        reasoning: true
+        thinking:
+          mode: effort
+          efforts: [high, xhigh, max]
+        input: [text]
+        contextWindow: 1048576
+        maxTokens: 384000
+        compat:
+          supportsDeveloperRole: false
+          supportsReasoningEffort: true
+          maxTokensField: max_tokens
+          reasoningEffortMap:
+            high: high
+            max: max
+          supportsToolChoice: false
+          requiresReasoningContentForToolCalls: true
+          supportsLongPromptCacheRetention: true
+          requiresAssistantContentForToolCalls: true
+          extraBody:
+            thinking:
+              type: enabled
+      - id: deepseek-v4-pro
+        input: [text]
+        contextWindow: 1048576
+        maxTokens: 16384
+      - id: glm-5.3-flash
+        input: [text]
+        contextWindow: 1050000
+        maxTokens: 131100
+      - id: gpt-6-luna-openai
+        reasoning: true
+        thinking:
+          mode: effort
+          efforts: [medium, high, xhigh]
+        input: [text, image]
+        contextWindow: 1050000
+        maxTokens: 128000
+        compat:
+          supportsReasoningEffort: true
+          supportsLongPromptCacheRetention: true
+          reasoningEffortMap:
+            medium: medium
+            high: high
+            xhigh: xhigh
+      - id: gpt-6.2-sol-openai
+        reasoning: true
+        thinking:
+          mode: effort
+          efforts: [medium, high, xhigh]
+        input: [text, image]
+        contextWindow: 922000
+        maxTokens: 128000
+        compat:
+          supportsReasoningEffort: true
+          supportsLongPromptCacheRetention: true
+          reasoningEffortMap:
+            medium: medium
+            high: high
+            xhigh: xhigh
+      - id: claude-sonnet-5-5
+        reasoning: true
+        input: [text]
+        contextWindow: 1000000
+        maxTokens: 128000
+      - id: gpt-6.1-terra-openai
+        reasoning: true
+        thinking:
+          mode: effort
+          efforts: [medium, high, xhigh]
+        input: [text, image]
+        contextWindow: 922000
+        maxTokens: 128000
+        compat:
+          supportsReasoningEffort: true
+          supportsLongPromptCacheRetention: true
+          reasoningEffortMap:
+            medium: medium
+            high: high
+            xhigh: xhigh
+      - id: qwen3.8-27b-gmi-ray
+        input: [text]
+        contextWindow: 131072
+        maxTokens: 131072

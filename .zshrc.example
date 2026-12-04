@@ -1,0 +1,36 @@
+# Portable settings adapted from a personal Zsh configuration.
+export TERM="xterm-256color"
+export PATH="$HOME/bin:/usr/local/bin:$(go env GOPATH)/bin:$PATH"
+
+export ZSH="$HOME/.oh-my-zsh"
+ZSH_THEME=""
+HIST_STAMPS="mm/dd/yyyy"
+plugins=(z sudo extract git zsh-autosuggestions zsh-syntax-highlighting history-substring-search history zsh-color-logging vi-mode)
+source "$ZSH/oh-my-zsh.sh"
+
+eval "$(starship init zsh)"
+eval "$(fnm env --use-on-cd)"
+
+unsetopt BG_NICE
+
+alias gitrepo='cd "$HOME/Workspace/gitrepo"'
+alias sed=gsed
+alias lsd='lsd -l'
+alias redis-up='docker run -d -p 6379:6379 --name redis redis'
+alias redis-down='docker stop redis && docker rm redis'
+alias redis-cli='docker exec -it redis redis-cli'
+alias es-up='docker run -d --name elasticsearch \
+  -p 9200:9200 -p 9300:9300 \
+  -e "discovery.type=single-node" \
+  -e "ES_JAVA_OPTS=-Xms512m -Xmx512m" \
+  docker.elastic.co/elasticsearch/elasticsearch:7.4.0'
+alias es-stop='docker stop elasticsearch && docker rm elasticsearch'
+
+if [[ -f "$HOME/.local/bin/env" ]]; then
+  source "$HOME/.local/bin/env"
+fi
+
+# Keep credentials and machine-specific settings in this untracked file.
+if [[ -f "$HOME/.zshrc.local" ]]; then
+  source "$HOME/.zshrc.local"
+fi

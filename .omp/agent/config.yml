@@ -1,0 +1,31 @@
+symbolPreset: nerd
+theme:
+  dark: titanium
+setupVersion: 3
+modelRoles:
+  smol: rdsec/deepseek-flash-gmi:high
+  slow: rdsec/gpt-6.1-terra-openai:xhigh
+  task: rdsec/deepseek-v4.1-flash:max
+  judge: rdsec-3rd/jev-1.14
+  designer: rdsec/deepseek-v4.1-flash:max
+  plan: rdsec/gpt-6.1-terra-openai:xhigh
+  commit: rdsec/deepseek-flash-gmi:high
+  tiny: rdsec/deepseek-flash-gmi:high
+  advisor: rdsec/gpt-6-luna-openai:high
+  vision: rdsec/gpt-6-luna-openai:high
+  default: rdsec/gpt-6-luna-openai:auto
+hideThinkingBlock: false
+composer:
+  shape: box
+task:
+  agentModelOverrides:
+    reviewer: rdsec/glm-5.3-flash
+    security-reviewer: rdsec/deepseek-v4.1-flash
+dev:
+  autoqaConsent: granted
+update:
+  auto: false
+statusLine:
+  compactThinkingLevel: false
+providers:
+  autoThinkingMaxEffort: max

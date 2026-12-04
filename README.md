@@ -18,7 +18,6 @@ brew install fzf fd ripgrep bat git-delta lsd ncdu duf starship fnm curlie tree 
 | [ripgrep](#ripgrep-rg) | `grep` | 更快的代码全文搜索（fzf 依赖） |
 | [bat](#bat) | `cat` | 语法高亮文件查看器（fzf 预览依赖） |
 | [fzf](#fzf) | — | 模糊搜索核心引擎 |
-| [cc](#cc) | — | Claude Code 启动器（可组合子选项） |
 | [lsd](#lsd) | `ls` | 彩色目录列表 |
 | [duf](#duf) | `df` | 磁盘挂载点总览 |
 | [ncdu](#ncdu) | `du` | 交互式磁盘用量分析 |
@@ -26,6 +25,77 @@ brew install fzf fd ripgrep bat git-delta lsd ncdu duf starship fnm curlie tree 
 | [starship](#starship) | — | 跨 Shell 提示符 |
 | [fnm](#fnm) | `nvm` | Node.js 版本管理 |
 | [curlie](#curlie) | `curl` | 友好的 HTTP 客户端 |
+| [.zshrc.example](#zsh-配置模板) | — | 脱敏版 Zsh/oh-my-zsh 配置模板 |
+| [vscode-settings.example.json](#vs-code-用户设置模板) | — | 脱敏版 VS Code 用户设置模板 |
+
+---
+
+## Zsh 配置模板
+
+`.zshrc.example` 保留可迁移的 oh-my-zsh、Starship、fnm 配置和通用别名；个人路径、内部主机/隧道信息及凭证不纳入版本控制。
+
+首次配置可复制为 `~/.zshrc`；已有配置时请按需对照合并，不要直接覆盖。模板会在文件存在时加载 `~/.zshrc.local`，将本机私有设置和凭证放在那里：
+
+```bash
+touch ~/.zshrc.local
+chmod 600 ~/.zshrc.local
+```
+
+启用模板前，确保已安装 oh-my-zsh、Starship、fnm，以及 `plugins` 列出的插件。
+
+---
+
+## VS Code 用户设置模板
+
+`vscode-settings.example.json` 只保留通用个人偏好和编辑器扩展设置；语言与工具项目配置不放入全局模板。
+
+在 VS Code 中运行 **Preferences: Open User Settings (JSON)**，将模板内容按需合并到用户设置。本仓库的 Trunk 排除规则和 Shell formatter 位于 `.vscode/settings.json`；其他项目专用设置应放在相应项目的 `.vscode/settings.json`。
+
+---
+
+## 配置文件安装位置
+
+| 仓库文件 | 安装/生效位置 | 说明 |
+|---|---|---|
+| `.zshrc.example` | `~/.zshrc` | 初次配置可复制；已有配置请按需合并，不要覆盖。 |
+| 本机私有 Zsh 配置 | `~/.zshrc.local` | 本地自行创建，保存凭证和机器专属设置；模板会在文件存在时加载。 |
+| `.oh-my-zsh/custom/fzf.zsh` | `~/.oh-my-zsh/custom/fzf.zsh` | Oh My Zsh 自动加载。 |
+| `.oh-my-zsh/custom/scripts/fx-preview.sh` | `~/.oh-my-zsh/custom/scripts/fx-preview.sh` | fzf 预览脚本；安装后需设为可执行。 |
+| `.oh-my-zsh/custom/completion.zsh` | `~/.oh-my-zsh/custom/completion.zsh` | 可选；全局 Tab 菜单与 ESC 行为配置。 |
+| `.oh-my-zsh/custom/ems.zsh` | `~/.oh-my-zsh/custom/ems.zsh` | AWS MFA/SSM 辅助函数。 |
+| `.oh-my-zsh/custom/vscode.v5.zsh` | `~/.oh-my-zsh/custom/vscode.v5.zsh` | macOS VS Code 窗口全屏函数。 |
+| `vscode-settings.example.json` | macOS: `~/Library/Application Support/Code/User/settings.json`；Linux: `~/.config/Code/User/settings.json`；Windows: `%APPDATA%\Code\User\settings.json` | 按需合并到 VS Code 用户设置；不要直接覆盖现有设置。 |
+| `.vscode/settings.json` | 仓库内 `.vscode/settings.json` | 仅对本仓库生效，不需要复制到用户设置。 |
+| `.trunk/trunk.yaml`、`.trunk/.gitignore`、`.trunk/configs/*` | 仓库内 `.trunk/` | Trunk 项目配置、忽略规则和 ShellCheck/MarkdownLint 配置；保留原目录结构。 |
+| `.omp/agent/config.yml` | `~/.omp/agent/config.yml` | OMP 用户级模型角色配置；复制前备份现有文件，勿覆盖本机改动。 |
+| `.omp/agent/models.yml` | `~/.omp/agent/models.yml` | OMP 用户级 provider/model 定义；复制前备份现有文件，并先替换示例 endpoint。真实 API key 不入库。 |
+| `.omp/mcp.json` | 仓库内 `.omp/mcp.json` | 本仓库启用 `mcp-atlassian`、`ms365`；请在启动 OMP 的环境中设置文件引用的变量，勿提交真实凭证。 |
+
+仓库中的 Zsh 脚本安装示例见 [fzf 安装说明](#fzf)；VS Code 用户设置通过命令面板打开 **Preferences: Open User Settings (JSON)** 后合并。
+
+---
+
+## MCP Token Refresh
+
+### mcp-atlassian
+
+在 [Atlassian API token 管理页](https://id.atlassian.com/manage-profile/security) 创建或更新 API token。`CONFLUENCE_API_TOKEN` 和 `JIRA_API_TOKEN` 使用同一个 token；将新值设置在本机环境变量中，不要提交到仓库。
+
+### ms365
+
+前往 [PDHub](https://pdhub.infosec.trendmicro.com/) 申请访问权限并获取 Tenant ID / Client ID。将所需的 Client Secret 和 ID 设置在本机环境变量中；不要写入或提交真实凭证。
+
+---
+
+## Agent Skills
+
+使用 Vercel Skills CLI 安装常用 Skills。以下命令默认安装到当前项目；要安装到用户级目录，可在每条命令后加 `-g`。
+
+```bash
+npx skills add samber/cc-skills-golang
+npx skills add imxv/pretty-mermaid-skills
+npx skills add obra/superpowers
+```
 
 ---
 
@@ -84,20 +154,21 @@ bat --style=plain <file>     # 无装饰，纯内容输出
 bat -l json <file>           # 指定语言高亮
 ```
 
-> `bat` 可作为 `fzf` 的预览命令，本仓库的 `fx-preview.sh` 已集成。
+> `bat` 可作为 `fzf` 的预览命令，仓库脚本 [`.oh-my-zsh/custom/scripts/fx-preview.sh`](.oh-my-zsh/custom/scripts/fx-preview.sh) 已集成。
 
 ---
 
 ## fzf
 
-模糊搜索引擎，本仓库提供完整的 Zsh 集成配置（`fzf.zsh`）。
+模糊搜索引擎，本仓库提供 Zsh 集成配置（`.oh-my-zsh/custom/fzf.zsh`）。
 
 **安装并加载 Zsh 集成：**
 
 ```bash
 brew install fzf
-cp fzf.zsh ~/.oh-my-zsh/custom/
-cp scripts/fx-preview.sh ~/.oh-my-zsh/custom/scripts/
+mkdir -p ~/.oh-my-zsh/custom/scripts
+cp .oh-my-zsh/custom/fzf.zsh ~/.oh-my-zsh/custom/fzf.zsh
+cp .oh-my-zsh/custom/scripts/fx-preview.sh ~/.oh-my-zsh/custom/scripts/fx-preview.sh
 chmod +x ~/.oh-my-zsh/custom/scripts/fx-preview.sh
 source ~/.zshrc
 ```
@@ -112,56 +183,7 @@ source ~/.zshrc
 | `Ctrl-G` | ripgrep 实时全文搜索，跳转到匹配行 |
 | `**<Tab>` | 模糊补全触发（`vim **<Tab>`、`cd **<Tab>` 等） |
 
-详见 [fzf.zsh](fzf.zsh)。
-
----
-
-## cc
-
-Claude Code（`claude`）的启动器函数，把常用选项做成可组合、顺序无关的子命令。仓库提供函数（`cc.zsh`）和 Zsh 补全（`completions/_cc`）。
-
-**部署函数与补全：**
-
-```bash
-cp cc.zsh ~/.oh-my-zsh/custom/
-cp completions/_cc ~/.oh-my-zsh/custom/completions/
-cp completion.zsh ~/.oh-my-zsh/custom/   # 可选：第一次 Tab 即进高亮菜单、ESC 取消（全局补全行为，见下方注意）
-# 若 ~/.zshrc 里有 alias cc=... 需删除或注释，否则会遮蔽函数
-rm -f ~/.zcompdump*   # 改了补全文件后清缓存，否则 Tab 补全不更新
-exec zsh
-```
-
-**子命令**（开头的子选项可累加、顺序无关；遇到第一个非子选项词即停止，其余原样透传给 `claude`）：
-
-| 子命令 | 等价选项 | 说明 |
-|--------|----------|------|
-| `danger` | `--allow-dangerously-skip-permissions --permission-mode bypassPermissions` | 跳过所有权限确认 |
-| `gitrepo` | `--add-dir <你的工作区>` | 把工作区目录加入上下文（路径在 `cc.zsh` 配置） |
-| `proxy` | 设置 `HTTPS_PROXY` / `HTTP_PROXY` | 通过内网代理运行（地址在 `cc.zsh` 配置） |
-| `continue` | `--continue` | 继续当前目录最近一次对话 |
-| `resume` | `--resume [id]` | 恢复会话；无 id 时弹交互选择器 |
-| `model-opus` | `--model "opus[1m]"` | 用 opus + 1M 上下文 |
-| `model-sonnet` | `--model "sonnet[1m]"` | 用 sonnet + 1M 上下文 |
-
-**示例：**
-
-```bash
-cc                        # = claude
-cc gitrepo                # = claude --add-dir <你的工作区>
-cc danger gitrepo proxy   # 三者组合
-cc gitrepo "fix the bug"  # 子选项 + prompt（prompt 透传给 claude）
-cc resume                 # 恢复会话（交互选择器）
-cc model-opus             # opus + 1M 上下文
-```
-
-**注意：**
-
-- `opus[1m]` / `sonnet[1m]` 在 zsh 中必须加引号（函数内已处理），否则 `[1m]` 会被当作 glob 报 `no matches found`。
-- 多个选项若都设 `--permission-mode`（如 `danger`），命令行靠后的生效。
-- Tab 补全只在子选项位置给候选；出现非子选项词后停止（之后透传给 `claude`，无补全）。
-- 仓库的 `completion.zsh`（`setopt MENU_COMPLETE`）让**第一次** Tab 就进入高亮交互菜单（方向键选择、`Enter` 确认、`ESC` 取消）。这是**全局**补全行为，对所有命令生效，不止 `cc`。没有它时（oh-my-zsh 默认仅 `auto_menu`）第一次 Tab 只列出、第二次才进菜单，且列表态下 `ESC` 会被 `sudo` 插件的双击 ESC（`^[^[`）抢走、误触"行首加 sudo"。`ESC` 取消有约 0.4s 延迟——ESC 与方向键转义序列（`^[[A` 等）同首字节，需等 `KEYTIMEOUT` 消歧。Tab 键本身仍归 fzf-completion，`**<Tab>` 触发器不受影响。
-
-详见 [cc.zsh](cc.zsh)。
+详见 [`.oh-my-zsh/custom/fzf.zsh`](.oh-my-zsh/custom/fzf.zsh)。
 
 ---
 
