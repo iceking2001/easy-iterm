@@ -113,12 +113,20 @@ def snapshot():
         })
     return out
 
+def _owned_by_code(pid):
+    """Does a type-4 Space's pid field belong to VSCode? A solo full-screen
+    Space carries the owner's pid as an int, but a split-view / grouped
+    full-screen Space carries a LIST of the pids sharing it — match either."""
+    if isinstance(pid, list):
+        return any(p in CODE_PIDS for p in pid)
+    return pid in CODE_PIDS
+
 def code_fs_count():
     """Number of full-screen (type-4) Spaces owned by VSCode. Live from the
     window server, so it is a reliable count of VSCode full-screen windows."""
     return sum(1 for d in snapshot()
                for (sid, t, pid) in d["spaces"]
-               if t == 4 and pid in CODE_PIDS)
+               if t == 4 and _owned_by_code(pid))
 
 def display_of(uuid):
     return next((x for x in snapshot() if x["uuid"] == uuid), None)
