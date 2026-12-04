@@ -62,7 +62,7 @@ chmod 600 ~/.zshrc.local
 | `.oh-my-zsh/custom/fzf.zsh` | `~/.oh-my-zsh/custom/fzf.zsh` | Oh My Zsh 自动加载。 |
 | `.oh-my-zsh/custom/scripts/fx-preview.sh` | `~/.oh-my-zsh/custom/scripts/fx-preview.sh` | fzf 预览脚本；安装后需设为可执行。 |
 | `.oh-my-zsh/custom/completion.zsh` | `~/.oh-my-zsh/custom/completion.zsh` | 可选；全局 Tab 菜单与 ESC 行为配置。 |
-| `.oh-my-zsh/custom/ems.zsh` | `~/.oh-my-zsh/custom/ems.zsh` | AWS MFA/SSM 辅助函数。 |
+| `.oh-my-zsh/custom/ems.zsh` | `~/.oh-my-zsh/custom/ems.zsh` | AWS MFA/SSM 辅助函数，含 `ems`/`crem` 分组及 SQL 端口转发。 |
 | `.oh-my-zsh/custom/vscode.v5.zsh` | `~/.oh-my-zsh/custom/vscode.v5.zsh` | macOS VS Code 窗口全屏函数。 |
 | `vscode-settings.example.json` | macOS: `~/Library/Application Support/Code/User/settings.json`；Linux: `~/.config/Code/User/settings.json`；Windows: `%APPDATA%\Code\User\settings.json` | 按需合并到 VS Code 用户设置；不要直接覆盖现有设置。 |
 | `.vscode/settings.json` | 仓库内 `.vscode/settings.json` | 仅对本仓库生效，不需要复制到用户设置。 |
