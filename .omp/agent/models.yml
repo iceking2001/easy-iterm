@@ -1,6 +1,6 @@
 providers:
   rdsec-3rd:
-    baseUrl: https://api.example.invalid/prod/aiendpoint
+    baseUrl: https://api.rdsec.trendmicro.com/prod/aiendpoint
     api: typesafe
     apiKey: RDSEC_TYPESAFE_API_KEY
     authHeader: true
@@ -8,7 +8,7 @@ providers:
       - id: jev-1.14
         input: [text,image]
   rdsec:
-    baseUrl: https://api.example.invalid/prod/aiendpoint/v1
+    baseUrl: https://api.rdsec.trendmicro.com/prod/aiendpoint/v1
     api: openai-completions
     apiKey: RDSEC_API_KEY
     authHeader: true
@@ -64,7 +64,7 @@ providers:
         reasoning: true
         thinking:
           mode: effort
-          efforts: [medium, high, xhigh]
+          efforts: [medium, high, xhigh, max]
         input: [text, image]
         contextWindow: 1050000
         maxTokens: 128000
@@ -75,11 +75,12 @@ providers:
             medium: medium
             high: high
             xhigh: xhigh
+            max: max
       - id: gpt-6.2-sol-openai
         reasoning: true
         thinking:
           mode: effort
-          efforts: [medium, high, xhigh]
+          efforts: [medium, high, xhigh, max]
         input: [text, image]
         contextWindow: 922000
         maxTokens: 128000
@@ -90,16 +91,12 @@ providers:
             medium: medium
             high: high
             xhigh: xhigh
-      - id: claude-sonnet-5-5
-        reasoning: true
-        input: [text]
-        contextWindow: 1000000
-        maxTokens: 128000
+            max: max
       - id: gpt-6.1-terra-openai
         reasoning: true
         thinking:
           mode: effort
-          efforts: [medium, high, xhigh]
+          efforts: [medium, high, xhigh, max]
         input: [text, image]
         contextWindow: 922000
         maxTokens: 128000
@@ -110,7 +107,63 @@ providers:
             medium: medium
             high: high
             xhigh: xhigh
+            max: max
+      - id: claude-sonnet-5-5
+        reasoning: true
+        thinking:
+          mode: effort
+          efforts: [low, medium, high, xhigh, max]
+        input: [text, image]
+        contextWindow: 1000000
+        maxTokens: 128000
+        compat:
+          supportsReasoningEffort: true
+          reasoningEffortMap:
+            low: low
+            medium: medium
+            high: high
+            xhigh: xhigh
+            max: max
+      - id: claude-haiku-5-5
+        reasoning: true
+        thinking:
+          mode: effort
+          efforts: [low, medium, high, xhigh, max]
+        input: [text, image]
+        contextWindow: 1000000
+        maxTokens: 128000
+        compat:
+          supportsReasoningEffort: true
+          cacheControlFormat: "anthropic"
+          reasoningEffortMap:
+            low: low
+            medium: medium
+            high: high
+            xhigh: xhigh
+            max: max
+      - id: gemini-4-hydrogen
+        reasoning: true
+        thinking:
+          mode: effort
+          efforts: [medium, high, xhigh, max]
+        input: [text, image]
+        contextWindow: 1048576
+        compat:
+          supportsReasoningEffort: true
+          reasoningEffortMap:
+            medium: medium
+            high: high
+            xhigh: xhigh
+            max: max
       - id: qwen3.8-27b-gmi-ray
         input: [text]
         contextWindow: 131072
         maxTokens: 131072
+        compat:
+          supportsReasoningEffort: true
+          reasoningEffortMap:
+            low: low
+            medium: medium
+            high: high
+            xhigh: xhigh
+            max: max

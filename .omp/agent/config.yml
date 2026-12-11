@@ -3,23 +3,23 @@ theme:
   dark: titanium
 setupVersion: 3
 modelRoles:
-  smol: rdsec/deepseek-flash-gmi:high
-  slow: rdsec/gpt-6.1-terra-openai:xhigh
-  task: rdsec/deepseek-v4.1-flash:max
   judge: rdsec-3rd/jev-1.14
-  designer: rdsec/deepseek-v4.1-flash:max
-  plan: rdsec/gpt-6.1-terra-openai:xhigh
-  commit: rdsec/deepseek-flash-gmi:high
   tiny: rdsec/deepseek-flash-gmi:high
+  smol: rdsec/deepseek-flash-gmi:high
+  commit: rdsec/deepseek-flash-gmi:high
+  task: rdsec/gpt-6.1-terra-openai:xhigh
+  plan: rdsec/gpt-6.1-terra-openai:max
+  slow: rdsec/gpt-6.2-sol-openai:max
+  designer: rdsec/gpt-6.2-sol-openai:xhigh
   advisor: rdsec/gpt-6-luna-openai:high
   vision: rdsec/gpt-6-luna-openai:high
-  default: rdsec/gpt-6-luna-openai:auto
+  default: rdsec/claude-haiku-5-5:auto
 hideThinkingBlock: false
 composer:
   shape: box
 task:
   agentModelOverrides:
-    reviewer: rdsec/glm-5.3-flash
+    reviewer: rdsec/gemini-4-hydrogen:xhigh
     security-reviewer: rdsec/deepseek-v4.1-flash
 dev:
   autoqaConsent: granted
@@ -29,3 +29,4 @@ statusLine:
   compactThinkingLevel: false
 providers:
   autoThinkingMaxEffort: max
+  autoThinkingMinEffort: high

@@ -376,3 +376,26 @@ curlie --curl https://httpbin.org/get
 ```
 
 > `curlie --curl <args>` 会输出对应的 curl 命令而不执行，方便复制到脚本或 CI。
+
+---
+
+## OMP 模型角色配置
+
+本节记录 `.omp/agent/config.yml` 中 `modelRoles` 与 `task.agentModelOverrides` 的当前取值。价格来自 rdsec endpoint `/model/info`（$/百万 token，输入/输出）。得分为 Artificial Analysis Intelligence Index v5.0.x（取 llmbenchmark.ai 与 llmlearner.com 的数值，给出区间）。“选择理由”为推断，非原始决策依据。
+
+| 角色 | 模型 · effort | 价格 $/M（输入/输出） | AA 得分 | 角色作用 | 选择理由（推断） |
+|---|---|---|---|---|---|
+| default | claude-haiku-5-5 · auto | 0.10 / 0.50 | 36.5–37 | 主会话默认模型 | 便宜、响应快，适合日常对话和小任务 |
+| task | gpt-6.1-terra · xhigh | 1.00 / 5.00 | 51.0–51.4 | 子任务（subagent）执行主力 | 中高档性价比，能胜任多数编码子任务 |
+| plan | gpt-6.1-terra · max | 1.00 / 5.00 | 51.0–51.4 | 规划模式的方案制定 | 与 task 同模型，用 max 增加推理深度；成本较高，需复查 |
+| slow | gpt-6.2-sol · max | 2.00 / 10.00 | 57.0–57.3 | 深度推理、复杂问题 | 当前最高综合分的可选模型，用于难题 |
+| designer | gpt-6.2-sol · xhigh | 2.00 / 10.00 | 57.0–57.3 | 设计类任务 | 与 slow 同模型，仅 effort 降为 xhigh，成本低于 max |
+| advisor | gpt-6-luna · high | 0.10 / 0.50 | 28 | 对当前轮次给出审查提示（advisor 功能） | 便宜；但当前 advisor 未启用，角色暂不生效 |
+| vision | gpt-6-luna · high | 0.10 / 0.50 | 28 | 读取图片、生成图片描述 | 便宜且支持图片输入；综合分低，但视觉任务不完全依赖综合分（推断） |
+| smol | deepseek-flash-gmi · high | endpoint 返回 0（未知） | 未查到（DeepSeek V4.1 Flash 参考 32.0–32.4） | 轻量快速任务 | 快、便宜（endpoint 价格未给出，需确认） |
+| tiny | deepseek-flash-gmi · high | 同上 | 同上 | 会话标题、记忆等小任务 | 同 smol，成本优先 |
+| commit | deepseek-flash-gmi · high | 同上 | 同上 | 生成 commit 文案 | 同 smol，成本优先 |
+| judge | jev-1.14（rdsec-3rd） | 0.042 / 0 | 未公开 | 分类判断（如自动 thinking、工具拦截判断） | 专用判断模型，延迟和成本低 |
+| reviewer（override） | gemini-4-hydrogen · xhigh | 1.50 / 7.50 | 54.1 | 代码审查 subagent | 价格低于 sol，综合分略低于 sol（57.0）；选择理由需用真实 diff 验证 |
+
+注意：gemini-4-hydrogen（54.1）综合分低于 gpt-6.2-sol（57.0）；此前引用的 61 分属于 gemini-4-neon，不适用于 hydrogen。
